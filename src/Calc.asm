@@ -33,6 +33,7 @@ string_length:
 
 
 _start:
+	;printing welcome message
 	lea rdi,[Wel]
 	call string_length
 	
@@ -41,6 +42,19 @@ _start:
 	mov rdi,1
 	lea rsi,[Wel]
 	syscall
+	
+	;printing menu message
+	lea rdi,[menu]
+	call string_length
+
+	mov rdx,rax
+	mov rax,1
+	mov rdi,1
+	lea rsi,[menu]
+	syscall
+
+
+
 	
 	
 	mov rax,60
