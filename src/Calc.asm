@@ -2,7 +2,7 @@ BITS 64
 default rel
 
 section .data
-	add: db "Addition Result of %ld and %ld is: %ld",10,0
+	add: db "Addition Result is:",10,0
 	sub: db "Subtraction Result of %ld from %ld is: %ld",10,0
 	mul: db "Multiply Result of %ld by %ld is: %ld",10,0
 	div: db "Divide Result of %ld by %ld is: %ld",10,0
@@ -31,6 +31,27 @@ string_length:
 	jmp .count_lp
 
 .done:	
+	ret
+
+_addition:
+	mov rax,[num1]
+	mov rdi,[num2]
+	add rax,rdi
+	mov rcx,rax
+
+	lea rdi,[add]
+	call string_length
+	mov rdx,rax
+	mov rax,1
+	mov rdi,1
+	lea rsi,[add]
+	syscall
+
+	mov rax,1
+	mov rdi,1
+	mov rsi,rcx
+	mov rdx,4
+
 	ret
 
 
@@ -105,7 +126,10 @@ _start:
 	mov rdx,2
 	syscall
 
-	
+	mov rax,[op]
+	cmp rax,1
+	je _addition
+	;jne .other
 	;exit	
 	mov rax,60
 	xor edi,edi
