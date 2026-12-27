@@ -1,6 +1,8 @@
 BITS 64
 default rel
 
+extern printf
+
 section .data
 	add: db "Addition Result is:",10,0
 	sub: db "Subtraction Result of %ld from %ld is: %ld",10,0
@@ -11,16 +13,18 @@ section .data
 	num_entry: db "Enter First Number:",0
 	num2_entry: db "Enter Second Number:",0
 	op_entry: db "Enter Operation:",0
+	result: db "%ld",10,0
 
 
 section .bss
 	num1: resd 1
 	num2: resd 1
 	op: resw 1
+	buffer: resd 1
 
 
 section .text
-global _start
+global main
 
 string_length:
 	xor rax,rax
@@ -33,30 +37,13 @@ string_length:
 .done:	
 	ret
 
-_addition:
-	mov rax,[num1]
-	mov rdi,[num2]
-	add rax,rdi
-	mov rcx,rax
 
-	lea rdi,[add]
-	call string_length
-	mov rdx,rax
-	mov rax,1
-	mov rdi,1
-	lea rsi,[add]
-	syscall
-
-	mov rax,1
-	mov rdi,1
-	mov rsi,rcx
-	mov rdx,4
-
-	ret
+	
 
 
-
-_start:
+main:
+	push rbp
+	mov rbp,rsp
 	;printing welcome message
 	lea rdi,[Wel]
 	call string_length
@@ -126,11 +113,21 @@ _start:
 	mov rdx,2
 	syscall
 
-	mov rax,[op]
-	cmp rax,1
-	je _addition
+	;mov rax,[op]
+	;cmp rax,1
+	jmp _addition
+	;je _addition
 	;jne .other
+
+	pop rbp
 	;exit	
+
 	mov rax,60
-	xor edi,edi
+	xor rdi,rdi
 	syscall
+
+	
+
+
+
+
