@@ -53,7 +53,12 @@ _start:
 	lea rsi,[menu]
 	syscall
 
-
+	;input testing
+	xor rax,rax
+	mov rdi,0
+	lea rsi,[op]
+	mov rdx,2
+	syscall
 
 	
 	
