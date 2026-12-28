@@ -5,8 +5,8 @@ extern printf
 extern atoi
 
 section .data
-	add: db "Addition Result is: %ld",10,0
-	sub: db "Subtraction Result: %ld",10,0
+	ad_d: db "Addition Result is: %ld",10,0
+	su_b: db "Subtraction Result: %ld",10,0
 	mu_l: db "Multiply Result: %ld",10,0
 	di_v: db "Divide Result: %ld",10,0
 	Wel: db "Welcome to the calculator",10,0
@@ -14,14 +14,12 @@ section .data
 	num_entry: db "Enter First Number:",0
 	num2_entry: db "Enter Second Number:",0
 	op_entry: db "Enter Operation:",0
-	result: db "%ld",10,0
 
 
 section .bss
 	num1: resd 1
 	num2: resd 1
 	op: resw 1
-	buffer: resd 1
 
 
 section .text
@@ -114,8 +112,6 @@ main:
 	mov rdx,2
 	syscall
 
-	;mov rax,[op]
-	;cmp rax,1
 	mov rdi,op
 	call atoi
 
@@ -130,7 +126,7 @@ main:
 	je _divide
 
 	;jne _other
-
+	
 	pop rbp
 	;exit	
 _exit:
@@ -153,7 +149,7 @@ _addition:
 
 	add rbx,rax
 
-	lea rdi,[add]
+	lea rdi,[ad_d]
 	mov rsi,rbx
 	xor rax,rax
 	call printf
@@ -177,15 +173,11 @@ _subtraction:
 	;operation
 
 	;printing
-	lea rdi,[sub]
+	lea rdi,[su_b]
 	mov rsi,rbx
 	xor rax,rax
 	call printf
 
-	;lea rdi,[result]
-	;mov rsi,rbx
-	;xor rax,rax
-	;call printf
 	pop rbp
 	jmp _exit
 
