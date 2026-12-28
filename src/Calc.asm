@@ -7,8 +7,8 @@ extern atoi
 section .data
 	add: db "Addition Result is: %ld",10,0
 	sub: db "Subtraction Result: %ld",10,0
-	mul: db "Multiply Result: %ld",10,0
-	div: db "Divide Result of %ld by %ld is: %ld",10,0
+	mu_l: db "Multiply Result: %ld",10,0
+	di_v: db "Divide Result: %ld",10,0
 	Wel: db "Welcome to the calculator",10,0
 	menu: db "What opertion you want to do",10,"1->add",10,"2->Sub",10,"3->MUL",10,"4->div",10,"Any other ->Exit",10,0
 	num_entry: db "Enter First Number:",0
@@ -204,7 +204,7 @@ _multiple:
 	;operation
 
 	;printing
-	lea rdi,[mul]
+	lea rdi,[mu_l]
 	mov rsi,rax
 	xor rax,rax
 	call printf
@@ -224,12 +224,14 @@ _divide:
 	call atoi
 	
 	;operation
+	cqo
 	idiv rbx
 	;operation
 
 	;printing
-	lea rdi,[div]
-	mov rsi,rbx
+	lea rdi,[di_v]
+	mov rsi,rax
+	mov rdx,rdx
 	xor rax,rax
 	call printf
 	
