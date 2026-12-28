@@ -7,10 +7,10 @@ extern atoi
 section .data
 	add: db "Addition Result is: %ld",10,0
 	sub: db "Subtraction Result: %ld",10,0
-	mul: db "Multiply Result of %ld by %ld is: %ld",10,0
+	mul: db "Multiply Result: %ld",10,0
 	div: db "Divide Result of %ld by %ld is: %ld",10,0
 	Wel: db "Welcome to the calculator",10,0
-	menu: db "What opertion you want to do, 1->add, 2->Sub,3->MUL,4->div,5->Exit",10,0
+	menu: db "What opertion you want to do",10,"1->add",10,"2->Sub",10,"3->MUL",10,"4->div",10,"5->Exit",10,0
 	num_entry: db "Enter First Number:",0
 	num2_entry: db "Enter Second Number:",0
 	op_entry: db "Enter Operation:",0
@@ -124,8 +124,8 @@ main:
 	je _addition
 	cmp rax,2
 	je _subtraction
-	;cmp rax,3
-	;je _multiple
+	cmp rax,3
+	je _multiple
 	;cmp rax,4
 	;je _divide
 
@@ -189,7 +189,29 @@ _subtraction:
 	pop rbp
 	jmp _exit
 
+_multiple:
+	push rbp
+	mov rbp,rsp
+	;num_convert
+	mov rdi,num1
+	call atoi
+	mov rbx,rax
+	;num2_convert
+	mov rdi,num2
+	call atoi
+	;operation
+	imul rax,rbx
+	;operation
 
+	;printing
+	lea rdi,[mul]
+	mov rsi,rax
+	xor rax,rax
+	call printf
+
+	pop rbp
+	jmp _exit
+	
 
 	
 	
