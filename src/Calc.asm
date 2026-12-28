@@ -27,7 +27,7 @@ section .bss
 section .text
 global main
 
-string_length:
+_string_length:
 	xor rax,rax
 .count_lp:
 	cmp byte [rdi+rax],0
@@ -47,7 +47,7 @@ main:
 	mov rbp,rsp
 	;printing welcome message
 	lea rdi,[Wel]
-	call string_length
+	call _string_length
 	
 	mov rdx,rax
 	mov rax,1
@@ -57,7 +57,7 @@ main:
 	
 	;printing menu message
 	lea rdi,[menu]
-	call string_length
+	call _string_length
 
 	mov rdx,rax
 	mov rax,1
@@ -67,7 +67,7 @@ main:
 	
 	;printing for first number
 	lea rdi,[num_entry]
-	call string_length
+	call _string_length
 	mov rdx,rax
 	mov rax,1
 	mov rdi,1
@@ -83,7 +83,7 @@ main:
 
 	;printing for second number
 	lea rdi,[num2_entry]
-	call string_length
+	call _string_length
 	mov rdx,rax
 	mov rax,1
 	mov rdi,1
@@ -100,7 +100,7 @@ main:
 
 	;printing for op
 	lea rdi,[op_entry]
-	call string_length
+	call _string_length
 
 	mov rdx,rax
 	mov rax,1
@@ -122,7 +122,14 @@ main:
 	cmp rax,1
 	
 	je _addition
-	;jne .other
+	cmp rax,2
+	je _subtraction
+	;cmp rax,3
+	;je _multiple
+	;cmp rax,4
+	;je _divide
+
+	;jne _other
 
 	pop rbp
 	;exit	
@@ -134,6 +141,8 @@ _exit:
 	
 
 _addition:
+	push rbp
+	mov rbp,rsp
 	;num1_convert
 	mov rdi,num1
 	call atoi
@@ -149,8 +158,32 @@ _addition:
 	xor rax,rax
 	call printf
 
+	pop rbp
+
+	jmp _exit
+
+_subtraction:
+	push rbp
+	mov rbp,rsp
+	;num_convert
+	mov rdi,num1
+	call atoi
+	mov rbx,rax
+	;num2_convert
+	mov rdi,num2
+	call atoi
+
+	sub rbx,rax
+	lea rdi,[result]
+	mov rsi,rbx
+	xor rax,rax
+	call printf
+	pop rbp
 	jmp _exit
 
 
+
+	
+	
 
 
