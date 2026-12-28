@@ -5,8 +5,8 @@ extern printf
 extern atoi
 
 section .data
-	add: db "Addition Result is:",10,0
-	sub: db "Subtraction Result of %ld from %ld is: %ld",10,0
+	add: db "Addition Result is: %ld",10,0
+	sub: db "Subtraction Result: %ld",10,0
 	mul: db "Multiply Result of %ld by %ld is: %ld",10,0
 	div: db "Divide Result of %ld by %ld is: %ld",10,0
 	Wel: db "Welcome to the calculator",10,0
@@ -153,7 +153,7 @@ _addition:
 
 	add rbx,rax
 
-	lea rdi,[result]
+	lea rdi,[add]
 	mov rsi,rbx
 	xor rax,rax
 	call printf
@@ -172,12 +172,20 @@ _subtraction:
 	;num2_convert
 	mov rdi,num2
 	call atoi
-
+	;operation
 	sub rbx,rax
-	lea rdi,[result]
+	;operation
+
+	;printing
+	lea rdi,[sub]
 	mov rsi,rbx
 	xor rax,rax
 	call printf
+
+	;lea rdi,[result]
+	;mov rsi,rbx
+	;xor rax,rax
+	;call printf
 	pop rbp
 	jmp _exit
 
