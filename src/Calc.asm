@@ -2,6 +2,7 @@ BITS 64
 default rel
 
 extern printf
+extern atoi
 
 section .data
 	add: db "Addition Result is:",10,0
@@ -115,18 +116,40 @@ main:
 
 	;mov rax,[op]
 	;cmp rax,1
-	jmp _addition
-	;je _addition
+	mov rdi,op
+	call atoi
+
+	cmp rax,1
+	
+	je _addition
 	;jne .other
 
 	pop rbp
 	;exit	
-
+_exit:
 	mov rax,60
 	xor rdi,rdi
 	syscall
 
 	
+
+_addition:
+	;num1_convert
+	mov rdi,num1
+	call atoi
+	mov rbx,rax
+	;num2_convert
+	mov rdi,num2
+	call atoi
+
+	add rbx,rax
+
+	lea rdi,[result]
+	mov rsi,rbx
+	xor rax,rax
+	call printf
+
+	jmp _exit
 
 
 
